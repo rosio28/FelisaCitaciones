@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Citaciones Masivas</title>
+
+<style>
+body {
+    font-family: Arial;
+    padding: 20px;
+}
+textarea {
+    width: 100%;
+}
+input, select {
+    margin: 5px 0;
+}
+button {
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h2>Generador Masivo de Citaciones</h2>
+
+<form id="formulario">
+
+<h3>📋 Estudiantes (uno por línea)</h3>
+<textarea id="estudiantes" rows="10" required></textarea>
+
+<h3>🔢 Número</h3>
+<input type="text" id="numero" required>
+
+<h3>📅 Fecha</h3>
+Día: <input type="text" id="dia" required>
+Mes: <input type="text" id="mes" required>
+Año: <input type="text" id="anio" required>
+
+<h3>👨‍👩‍👧 Tutor</h3>
+<input type="text" id="tutor">
+
+<h3>🎓 Curso</h3>
+<select id="curso">
+<option>1ro</option>
+<option>2do</option>
+<option>3ro</option>
+<option>4to</option>
+<option>5to</option>
+<option>6to</option>
+</select>
+
+Paralelo:
+<input type="text" id="paralelo" maxlength="1">
+
+<h3>⏰ Hora</h3>
+<input type="text" id="hora">
+
+<h3>👩‍🏫 Maestra</h3>
+<input type="text" id="maestra">
+
+<h3>🏫 Directora</h3>
+<input type="text" id="directora">
+
+<br><br>
+
+<button type="submit">🚀 Generar Word</button>
+
+</form>
+
+<script>
+
+function marcar(seleccionado, actual){
+    return seleccionado === actual ? "X" : "";
+}
+
+document.getElementById("formulario").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let estudiantes = document.getElementById("estudiantes").value.split("\n");
+
+    let numero = document.getElementById("numero").value;
+    let dia = document.getElementById("dia").value;
+    let mes = document.getElementById("mes").value;
+    let anio = document.getElementById("anio").value;
+    let tutor = document.getElementById("tutor").value;
+
+    let curso = document.getElementById("curso").value;
+    let paralelo = document.getElementById("paralelo").value.toUpperCase();
+
+    let hora = document.getElementById("hora").value;
+    let maestra = document.getElementById("maestra").value;
+    let directora = document.getElementById("directora").value;
+
+    let html = `
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body { font-family: Arial; font-size: 12px; }
+
+.corte {
+    border-top: 1px dashed rgba(0,0,0,0.4);
+    margin: 10px 0;
+}
+
+.borde {
+    border: 1px solid black;
+}
+
+.tabla-escolar td {
+    border: 1px solid black;
+    padding: 3px;
+    text-align: center;
+    font-size: 11px;
+}
+</style>
+</head>
+<body>
+`;
+
+    estudiantes.forEach(nombre => {
+
+        nombre = nombre.trim();
+        if(nombre === "") return;
+
+        html += `
+<div class="corte"></div>
+
+<table width="100%">
+
+<tr>
+<td colspan="4" align="center"><b>CITACIÓN A ENTREVISTA</b></td>
+</tr>
+
+<tr>
+<td class="borde"><b>N°</b><br>${numero}</td>
+<td class="borde"><b>DÍA</b><br>${dia}</td>
+<td class="borde"><b>MES</b><br>${mes}</td>
+<td class="borde"><b>AÑO</b><br>${anio}</td>
+</tr>
+
+<tr>
+<td colspan="4">
+Estimado padre/madre o tutor (a): <b>${tutor}</b><br><br>
+La unidad educativa “Puerto Rico” cita a una entrevista para conversar acerca de:
+</td>
+</tr>
+
+<tr>
+<td colspan="4">
+<table width="100%">
+<tr>
+<td class="borde"></td>
+<td class="borde">Indisciplina</td>
+<td class="borde"></td>
+<td class="borde">Bajo rendimiento escolar</td>
+</tr>
+<tr>
+<td class="borde"></td>
+<td class="borde">Convivencia en la comunidad</td>
+<td class="borde"></td>
+<td class="borde">No presentación de tareas asignadas</td>
+</tr>
+<tr>
+<td class="borde"></td>
+<td class="borde">Faltas injustificadas</td>
+<td class="borde"></td>
+<td class="borde">Uniforme y otros</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td colspan="4">
+Del estudiante: <b>${nombre}</b><br><br>
+
+<b>Del año de escolaridad:</b><br>
+
+<table class="tabla-escolar" width="80%">
+<tr>
+<td>1ro</td>
+<td>2do</td>
+<td>3ro</td>
+<td>4to</td>
+<td>5to</td>
+<td>6to</td>
+<td>Paralelo</td>
+</tr>
+<tr>
+<td>${marcar(curso,"1ro")}</td>
+<td>${marcar(curso,"2do")}</td>
+<td>${marcar(curso,"3ro")}</td>
+<td>${marcar(curso,"4to")}</td>
+<td>${marcar(curso,"5to")}</td>
+<td>${marcar(curso,"6to")}</td>
+<td>${paralelo}</td>
+</tr>
+</table>
+
+</td>
+</tr>
+
+<tr>
+<td colspan="4">
+El día: <b>${dia} de ${mes} de ${anio}</b> a horas <b>${hora}</b><br>
+<b>NOTA:</b> El incumplimiento a la presente citación amerita la aplicación del Reglamento de Evaluación Vigente.
+</td>
+</tr>
+
+<tr>
+<td colspan="2" align="center">
+${maestra}<br>
+___________________________<br>
+MAESTRO (A)
+</td>
+
+<td colspan="2" align="center">
+${directora}<br>
+___________________________<br>
+DIRECTOR (A)
+</td>
+</tr>
+
+</table>
+`;
+    });
+
+    html += "</body></html>";
+
+    let blob = new Blob(['\ufeff', html], {
+        type: 'application/msword'
+    });
+
+    let url = URL.createObjectURL(blob);
+
+    let a = document.createElement("a");
+    a.href = url;
+    a.download = "citaciones.doc";
+    a.click();
+
+});
+
+</script>
+
+</body>
+</html>
